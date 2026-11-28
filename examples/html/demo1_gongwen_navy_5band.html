@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=768, initial-scale=1.0" />
+<title>Demo 1 - 公文与工作材料核稿避坑指南</title>
+<style>
+  :root {
+    --header-bg: #0F1F39;
+    --footer-bg: #10203A;
+    --accent-line: #C5A66B;
+    --header-accent: #CAA96C;
+    --pill-bg: #C8A463;
+    --pill-ink: #1F1F1A;
+    --tag-border: #B6A279;
+    --tag-ink: #CAA96C;
+    --header-ink: #EAECE6;
+    --footer-muted: #8FA0B2;
+    --canvas: #EEF2F5;
+    --card-bg: #FDFDFF;
+    --card-border: #E9EDEE;
+    --card-shadow: 0 6px 14px rgba(15, 31, 57, 0.08);
+    --ink-heading: #17202C;
+    --ink-bold: #1D1D1F;
+    --ink-body: #454648;
+    --divider: #D8DAD9;
+    --badge-bg: #C36A23;
+    --alert-accent: #CC6825;
+    --status-a: #367A5D;
+    --status-b: #CAA361;
+    --icon-stroke: #263850;
+    --icon-fill: #B3BDCB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 768px; height: 1024px; overflow: hidden;
+    background: var(--canvas);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased; color: var(--ink-body);
+  }
+  .poster { width: 768px; height: 1024px; display: flex; flex-direction: column; }
+
+  .header { background: var(--header-bg); padding: 24px 40px 20px; border-bottom: 4px solid var(--accent-line); flex-shrink: 0; }
+  .top-tag {
+    display: inline-block; padding: 3px 12px; border: 1.5px solid var(--tag-border);
+    border-radius: 7px; color: var(--tag-ink); font-size: 15px; font-weight: 500;
+    letter-spacing: 0.5px; margin-bottom: 11px;
+  }
+  .hero-title { font-size: 38px; line-height: 1.24; font-weight: 800; color: var(--header-ink); margin-bottom: 13px; }
+  .hero-title .accent { color: var(--header-accent); }
+  .subtitle-bar {
+    display: inline-block; background: var(--pill-bg); color: var(--pill-ink);
+    font-size: 18px; font-weight: 700; padding: 5px 15px; border-radius: 6px;
+  }
+
+  .main { flex: 1; padding: 16px 40px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .section-title { font-size: 20.5px; font-weight: 800; color: var(--ink-heading); margin-bottom: 8px; }
+  .card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; box-shadow: var(--card-shadow); }
+
+  .summary-card { padding: 12px 20px; }
+  .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .bullet-list li { font-size: 14.8px; line-height: 1.44; padding-left: 14px; position: relative; }
+  .bullet-list li::before {
+    content: ""; position: absolute; left: 2px; top: 8px;
+    width: 5px; height: 5px; border-radius: 50%; background: var(--ink-heading);
+  }
+  .bullet-list strong { color: var(--ink-bold); font-weight: 700; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .pillar-card { padding: 13px 14px 14px; display: flex; flex-direction: column; }
+  .pillar-icon { height: 48px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+  .pillar-head { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 7px; }
+  .num-badge {
+    width: 21px; height: 21px; border-radius: 50%; background: var(--badge-bg); color: #FFF;
+    font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .pillar-title { font-size: 17.5px; font-weight: 800; color: var(--ink-bold); white-space: nowrap; }
+  .pillar-body { font-size: 13.8px; line-height: 1.5; color: var(--ink-body); }
+
+  .split-card { display: grid; grid-template-columns: 1fr 1px 1fr; padding: 12px 0; }
+  .split-col { padding: 2px 20px; }
+  .split-divider { background: var(--divider); }
+  .status-head { display: flex; align-items: center; gap: 7px; font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+  .status-dot { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .s-a .status-dot { background: var(--status-a); }
+  .s-a .accent { color: var(--status-a); }
+  .s-b .status-dot { background: var(--status-b); }
+  .s-b .accent { color: var(--status-b); }
+  .normal { color: var(--ink-bold); }
+  .split-body { font-size: 13.8px; line-height: 1.48; color: var(--ink-body); }
+
+  .footer {
+    background: var(--footer-bg); border-top: 4px solid var(--accent-line);
+    padding: 13px 40px 14px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-shrink: 0;
+  }
+  .footer-left { display: flex; flex-direction: column; gap: 4px; }
+  .footer-advice { font-size: 16.5px; font-weight: 700; color: var(--header-ink); }
+  .footer-advice .label { color: var(--header-accent); }
+  .footer-source { font-size: 12px; color: var(--footer-muted); }
+  .footer-badge {
+    display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px 6px 10px;
+    border: 1.5px solid var(--tag-border); border-radius: 999px; color: var(--tag-ink);
+    font-size: 14px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <header class="header">
+    <div class="top-tag">机关与事业单位 · 公文核稿速览</div>
+    <h1 class="hero-title">
+      公文与工作材料写作<br />
+      先守<span class="accent">事实保真</span>，再定<span class="accent">责任边界</span>！
+    </h1>
+    <div class="subtitle-bar">把事项写准 · 把责任写清 · 把行动写具体</div>
+  </header>
+
+  <main class="main">
+    <section>
+      <h2 class="section-title">动笔前必须先锁定的三类内部约束</h2>
+      <div class="card summary-card">
+        <ul class="bullet-list">
+          <li><strong>必须保留：</strong>原稿主送对象、时间范围，以及“拟、争取、试点、部分、原则上”等限定词，不擅自替成“各部门”。</li>
+          <li><strong>不得新增：</strong>无素材依据不私加办理程序、报审节点、签到考核、资金承诺或问责条款，不凭常识补齐缺口。</li>
+          <li><strong>逐项待核：</strong>缺失信息会改变文种、职责或事实时，在对应位置写明“〔待核：具体事项〕”，绝不伪装成定稿。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">三大高频雷区 &amp; 核稿避坑指南</h2>
+      <div class="grid-3">
+        <article class="card pillar-card">
+          <div class="pillar-icon">
+            <svg width="56" height="52" viewBox="0 0 52 48" fill="none">
+              <path d="M26 7 V39" stroke="#263850" stroke-width="2.3" stroke-linecap="round"/>
+              <path d="M10 14 H42" stroke="#263850" stroke-width="2.3" stroke-linecap="round"/>
+              <path d="M18 40 H34" stroke="#263850" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M10 14 L5 27 H15 Z" fill="#B3BDCB" stroke="#263850" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M42 14 L37 27 H47 Z" fill="#C8A463" stroke="#263850" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="26" cy="14" r="3" fill="#FFFFFF" stroke="#263850" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="pillar-head">
+            <span class="num-badge">1</span>
+            <span class="pillar-title">切忌越权扩责</span>
+          </div>
+          <p class="pillar-body">写清“谁对什么做什么”：牵头不等于审批，协调不等于监管，配合不等于承担全部结果责任。</p>
+        </article>
+
+        <article class="card pillar-card">
+          <div class="pillar-icon">
+            <svg width="56" height="52" viewBox="0 0 52 48" fill="none">
+              <rect x="8" y="8" width="28" height="34" rx="3" fill="#FFFFFF" stroke="#263850" stroke-width="2.2"/>
+              <line x1="14" y1="16" x2="30" y2="16" stroke="#263850" stroke-width="2" stroke-linecap="round"/>
+              <line x1="14" y1="22" x2="28" y2="22" stroke="#B3BDCB" stroke-width="2" stroke-linecap="round"/>
+              <line x1="14" y1="28" x2="24" y2="28" stroke="#B3BDCB" stroke-width="2" stroke-linecap="round"/>
+              <polygon points="36,22 47,42 25,42" fill="#CC6825" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+              <line x1="36" y1="29" x2="36" y2="35" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="36" cy="38.5" r="1.3" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div class="pillar-head">
+            <span class="num-badge">2</span>
+            <span class="pillar-title">修改失义变调</span>
+          </div>
+          <p class="pillar-body">保持等义改写：“目标未定”不能写成“决定不设目标”；人次与人数、样本与全体必须严格区分。</p>
+        </article>
+
+        <article class="card pillar-card">
+          <div class="pillar-icon">
+            <svg width="56" height="52" viewBox="0 0 52 48" fill="none">
+              <path d="M9 6 H29 L37 14 V42 H9 Z" fill="#FFFFFF" stroke="#263850" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M29 6 V14 H37" fill="#B3BDCB" stroke="#263850" stroke-width="2" stroke-linejoin="round"/>
+              <line x1="14" y1="19" x2="27" y2="19" stroke="#263850" stroke-width="2" stroke-linecap="round"/>
+              <line x1="14" y1="25" x2="29" y2="25" stroke="#B3BDCB" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="35" cy="31" r="8" fill="#B3BDCB" stroke="#263850" stroke-width="2.1"/>
+              <line x1="41" y1="37" x2="46" y2="42" stroke="#263850" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M31.5 31 L34 33.5 L38.8 28.5" stroke="#263850" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="pillar-head">
+            <span class="num-badge">3</span>
+            <span class="pillar-title">文种错位编造</span>
+          </div>
+          <p class="pillar-body">工作材料与正式公文区分，报告不夹带请示；绝不编造成文日期、文号、印章、批示或未核数据。</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">不同交付任务该如何处理？</h2>
+      <div class="card split-card">
+        <div class="split-col s-a">
+          <div class="status-head">
+            <span class="status-dot">
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.2 L5.6 10.2 L11.5 3.8" stroke="#FFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span><span class="accent">润色 / 审稿</span><span class="normal">（守原貌）</span></span>
+          </div>
+          <p class="split-body">润色保留层级与原意，只改必要语句；审稿按影响排序列出位置、问题与局部改法，不暗中全篇重写。</p>
+        </div>
+        <div class="split-divider"></div>
+        <div class="split-col s-b">
+          <div class="status-head">
+            <span class="status-dot">
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.2 L5.6 10.2 L11.5 3.8" stroke="#FFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span><span class="accent">整合 / 起草</span><span class="normal">（重证据）</span></span>
+          </div>
+          <p class="split-body">合并重复、梳理矛盾并逐句回配来源；起草中的新增建议用“拟/建议/待议”单列，不混入已定安排。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-left">
+      <div class="footer-advice"><span class="label">交付底线：</span>起草完成不等同已审签，结构与视觉核验分开说明</div>
+      <div class="footer-source">来源依据：gongwen-writing 技能规范 · 适用政府、高校、医院及公共服务机构</div>
+    </div>
+    <div class="footer-badge">
+      <svg width="19" height="21" viewBox="0 0 22 24" fill="none">
+        <path d="M11 2 L20 5.5 V11.8 C20 17.2 16 20.8 11 22.5 C6 20.8 2 17.2 2 11.8 V5.5 Z" fill="#C8A463" stroke="#EAECE6" stroke-width="1.2"/>
+        <path d="M7.2 12 L9.8 14.6 L15 9.2" stroke="#0F1F39" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>公文实务 · 核稿基准</span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

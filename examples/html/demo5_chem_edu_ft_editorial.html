@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=768, initial-scale=1.0" />
+<title>Demo 5 - 《大学化学》教改论文润色与证据校准精要</title>
+<style>
+  :root {
+    --paper: #FFF1E0;
+    --paper-deep: #F3E2CE;
+    --card: #FFFAF3;
+    --ink: #1D1C1A;
+    --ink-body: #47413B;
+    --muted: #766B61;
+    --rule: #D7C1AA;
+    --rule-strong: #262A33;
+    --claret: #990F3D;
+    --teal: #0D7680;
+    --copper: #A8642A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 768px; height: 1024px; overflow: hidden;
+    background: var(--paper);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased; color: var(--ink-body);
+  }
+  .poster { width: 768px; height: 1024px; display: flex; flex-direction: column; }
+
+  .top-stripe { height: 7px; background: var(--claret); flex-shrink: 0; }
+
+  .inner {
+    flex: 1; padding: 20px 44px 22px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+
+  /* Masthead */
+  .masthead {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 10px; border-bottom: 1.5px solid var(--rule-strong);
+    font-size: 12.5px; letter-spacing: 1px; color: var(--muted); font-weight: 600;
+  }
+  .masthead .kicker { color: var(--claret); font-weight: 800; }
+
+  /* Title & Lead */
+  .hero { padding: 14px 0 12px; }
+  .hero-title {
+    font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+    font-size: 40px; line-height: 1.24; font-weight: 800; color: var(--ink);
+    letter-spacing: 0.4px; margin-bottom: 14px;
+  }
+  .hero-title span { color: var(--claret); }
+  .lead {
+    border-left: 4px solid var(--claret);
+    padding: 3px 0 3px 16px;
+    font-size: 16px; line-height: 1.56; color: #3D3732;
+  }
+
+  /* Key Metric / Principle Strip */
+  .stat-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1.5px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule);
+    background: rgba(242, 223, 206, 0.45);
+    padding: 13px 0;
+  }
+  .stat-col { padding: 0 18px; text-align: center; }
+  .stat-col + .stat-col { border-left: 1px solid var(--rule); }
+  .stat-big {
+    font-family: "Songti SC", "STSong", Georgia, serif;
+    font-size: 28px; font-weight: 800; line-height: 1.15; margin-bottom: 3px;
+  }
+  .stat-big.teal { color: var(--teal); }
+  .stat-big.claret { color: var(--claret); }
+  .stat-big.copper { color: var(--copper); }
+  .stat-lbl { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+  /* 4 Swiss Editorial Rows */
+  .rows { display: flex; flex-direction: column; }
+  .s-row {
+    display: grid; grid-template-columns: 64px 1fr; gap: 16px;
+    padding: 14px 0; border-top: 1px solid var(--rule); align-items: start;
+  }
+  .s-row:first-child { border-top: none; }
+  .s-num {
+    font-family: "Songti SC", Georgia, serif;
+    font-size: 34px; font-weight: 800; line-height: 1; color: var(--claret);
+    font-variant-numeric: tabular-nums; padding-top: 2px;
+  }
+  .s-num.teal { color: var(--teal); }
+  .s-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 5px; }
+  .s-title { font-size: 19px; font-weight: 800; color: var(--ink); }
+  .s-tag { font-size: 12px; font-weight: 700; color: var(--teal); letter-spacing: 0.3px; }
+  .s-tag.claret { color: var(--claret); }
+  .s-body { font-size: 14.5px; line-height: 1.54; color: var(--ink-body); }
+  .s-body strong { color: var(--ink); font-weight: 700; }
+
+  /* Editorial Delivery Callout */
+  .delivery-bar {
+    background: var(--paper-deep); border-top: 1.5px solid var(--rule-strong);
+    padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .d-left { font-size: 14px; line-height: 1.5; color: var(--ink); }
+  .d-left strong { color: var(--claret); }
+  .d-pill {
+    background: var(--rule-strong); color: #FFF7EE;
+    font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 4px; white-space: nowrap;
+  }
+
+  /* Bottom Masthead Footer */
+  .foot-line {
+    border-top: 1px solid var(--rule); padding-top: 9px;
+    display: flex; justify-content: space-between; font-size: 12px; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="top-stripe"></div>
+  <div class="inner">
+    <div class="masthead">
+      <span><span class="kicker">ACADEMIC EDITORIAL</span> · 化学教育论文审校专刊</span>
+      <span>面向《大学化学》文体观察</span>
+    </div>
+
+    <header class="hero">
+      <h1 class="hero-title">教改论文润色：比文采更重要的<br />四条<span>证据与口径</span>铁律</h1>
+      <p class="lead">面向化学本科培养方案、国际比较与教学改革论文（含报告改论文）：默认保留作者结构与主要观点，用克制、可核查的证据链支撑每一个判断。</p>
+    </header>
+
+    <section class="stat-strip">
+      <div class="stat-col">
+        <div class="stat-big teal">6 层边界</div>
+        <div class="stat-lbl">描述·比较·建议·实施·表现·因果</div>
+      </div>
+      <div class="stat-col">
+        <div class="stat-big claret">0 编造</div>
+        <div class="stat-lbl">不补造问卷、访谈、统计或文献</div>
+      </div>
+      <div class="stat-col">
+        <div class="stat-big copper">双轨交付</div>
+        <div class="stat-lbl">保真修改稿 + 集中补证清单</div>
+      </div>
+    </section>
+
+    <section class="rows">
+      <article class="s-row">
+        <div class="s-num">01</div>
+        <div>
+          <div class="s-head">
+            <h2 class="s-title">严分事实描述与因果效果</h2>
+            <span class="s-tag claret">逻辑底座</span>
+          </div>
+          <p class="s-body"><strong>课程设置、资源产出、使用规模、主观反馈与学习效果不能互相替代</strong>。保留有充分依据的肯定判断，不为显谨慎把全文改成模糊语气。</p>
+        </div>
+      </article>
+
+      <article class="s-row">
+        <div class="s-num teal">02</div>
+        <div>
+          <div class="s-head">
+            <h2 class="s-title">校准称谓范围，不以名判等效</h2>
+            <span class="s-tag">国际比较口径</span>
+          </div>
+          <p class="s-body">无排名或遴选依据的“顶尖”“前十”“普遍”须校准或列待证，不自动换成同样缺证的“代表性”；<strong>不凭课名直接判定等效</strong>，也不把公开未见写成“学校没有”。</p>
+        </div>
+      </article>
+
+      <article class="s-row">
+        <div class="s-num">03</div>
+        <div>
+          <div class="s-head">
+            <h2 class="s-title">死守分母、单位与课程属性</h2>
+            <span class="s-tag claret">数值核对</span>
+          </div>
+          <p class="s-body">区分必修、限选、可选与荣誉附加，分别核对观察单位、检索总体与可评价分母；严分<strong>百分比与百分点、人与人次</strong>，文表冲突数值保留待核不擅改。</p>
+        </div>
+      </article>
+
+      <article class="s-row">
+        <div class="s-num teal">04</div>
+        <div>
+          <div class="s-head">
+            <h2 class="s-title">正文清爽保真，补证集中列表</h2>
+            <span class="s-tag">编辑交付</span>
+          </div>
+          <p class="s-body">正文就近保留必要样本限定，不把审稿意见塞进摘要；缺证事项按<strong>「位置｜判断或数据｜现有依据限度｜所需材料｜建议处理」</strong>集中交付，不把流畅度等同于已验证。</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="delivery-bar">
+      <div class="d-left"><strong>报告改论文提示：</strong>补清研究问题、比较维度与论证关系；只写已开展的方法，不删有效结果，不将未公开稿件上传外部搜索。</div>
+      <div class="d-pill">保留原结构</div>
+    </section>
+
+    <footer class="foot-line">
+      <span>来源依据：univ-chem-education-polish 技能规范（参考文体观察，非期刊强制规定）</span>
+      <span>Editorial Swiss · FT Palette</span>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

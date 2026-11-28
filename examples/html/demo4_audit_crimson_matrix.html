@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=768, initial-scale=1.0" />
+<title>Demo 4 - 转专业课程认定 vs 普通学分预警 一图分清</title>
+<style>
+  :root {
+    --header-bg: #6F1A26;
+    --footer-bg: #5E1520;
+    --accent-line: #C8A878;
+    --header-accent: #E6CAA0;
+    --pill-bg: #D2B484;
+    --pill-ink: #381016;
+    --tag-border: #C8A878;
+    --header-ink: #FBF7F0;
+    --footer-muted: #D4B8BC;
+    --canvas: #F7F4EE;
+    --card-bg: #FFFDF9;
+    --card-border: #E6DED0;
+    --card-shadow: 0 6px 14px rgba(111, 26, 38, 0.07);
+    --ink-heading: #241C1E;
+    --ink-bold: #2B2224;
+    --ink-body: #52484A;
+    --divider: #DFD6C7;
+    --col-a: #2A5C82;
+    --col-b: #8F2433;
+    --bronze: #B58540;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 768px; height: 1024px; overflow: hidden;
+    background: var(--canvas);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased; color: var(--ink-body);
+  }
+  .poster { width: 768px; height: 1024px; display: flex; flex-direction: column; }
+
+  .header { background: var(--header-bg); padding: 28px 40px 22px; border-bottom: 4px solid var(--accent-line); flex-shrink: 0; }
+  .top-tag {
+    display: inline-block; padding: 4px 12px; border: 1.5px solid var(--tag-border);
+    border-radius: 7px; color: var(--header-accent); font-size: 14.5px; font-weight: 600; margin-bottom: 12px;
+  }
+  .hero-title { font-size: 37px; line-height: 1.26; font-weight: 800; color: var(--header-ink); margin-bottom: 14px; }
+  .hero-title .accent { color: var(--header-accent); }
+  .subtitle-bar {
+    display: inline-block; background: var(--pill-bg); color: var(--pill-ink);
+    font-size: 17.5px; font-weight: 700; padding: 5px 15px; border-radius: 6px;
+  }
+
+  .main { flex: 1; padding: 20px 38px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+
+  /* Two identity headers */
+  .col-heads { display: grid; grid-template-columns: 112px 1fr 1fr; gap: 12px; align-items: end; }
+  .dim-label { font-size: 14px; font-weight: 800; color: #7C6E70; padding-bottom: 10px; padding-left: 8px; }
+  .id-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 12px; padding: 13px 16px; box-shadow: var(--card-shadow);
+  }
+  .id-card.mode-a { border-top: 4px solid var(--col-a); }
+  .id-card.mode-b { border-top: 4px solid var(--col-b); background: #FCF8F2; }
+  .id-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .id-name { font-size: 19px; font-weight: 800; color: var(--ink-heading); }
+  .id-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 5px;
+  }
+  .mode-a .id-code { background: #E7F0F7; color: var(--col-a); }
+  .mode-b .id-code { background: #F7E8EA; color: var(--col-b); }
+  .id-sub { font-size: 13px; color: #6E6264; }
+
+  /* Matrix table card */
+  .matrix-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 14px; overflow: hidden; box-shadow: var(--card-shadow);
+  }
+  .m-row { display: grid; grid-template-columns: 112px 1fr 1fr; border-top: 1px solid var(--divider); }
+  .m-row:first-child { border-top: none; }
+  .m-row:nth-child(even) { background: rgba(111, 26, 38, 0.024); }
+  .m-cell { padding: 13px 15px; font-size: 14px; line-height: 1.5; color: var(--ink-body); }
+  .m-dim {
+    font-weight: 800; color: var(--ink-heading); font-size: 14.5px;
+    border-right: 1px solid var(--divider); background: rgba(200, 168, 120, 0.11);
+    display: flex; align-items: center;
+  }
+  .m-col-a { border-right: 1px solid #EAE2D6; }
+  .m-cell strong { color: var(--ink-bold); font-weight: 700; }
+  .hi-a { color: var(--col-a); font-weight: 700; }
+  .hi-b { color: var(--col-b); font-weight: 700; }
+
+  /* Common rules + Verdict */
+  .bottom-box {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-left: 4.5px solid var(--bronze); border-radius: 12px;
+    padding: 13px 18px; box-shadow: var(--card-shadow);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .bottom-title { font-size: 16px; font-weight: 800; color: var(--ink-heading); }
+  .bottom-text { font-size: 13.8px; line-height: 1.5; color: var(--ink-body); }
+  .bottom-text strong { color: var(--ink-bold); }
+
+  .footer {
+    background: var(--footer-bg); border-top: 4px solid var(--accent-line);
+    padding: 13px 40px 14px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-shrink: 0;
+  }
+  .footer-advice { font-size: 16.8px; font-weight: 700; color: var(--header-ink); }
+  .footer-advice .label { color: var(--header-accent); }
+  .footer-source { font-size: 11.8px; color: var(--footer-muted); margin-top: 4px; }
+  .footer-badge {
+    padding: 6px 13px; border: 1.5px solid var(--tag-border); border-radius: 999px;
+    color: var(--header-accent); font-size: 13.5px; font-weight: 600; white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <header class="header">
+    <div class="top-tag">化学学院教务审核 · 口径对照矩阵</div>
+    <h1 class="hero-title"><span class="accent">转专业课程认定</span> vs <span class="accent">普通学分预警</span></h1>
+    <div class="subtitle-bar">两条审核主线严格分流 · 绝不互相套用规则</div>
+  </header>
+
+  <main class="main">
+    <div class="col-heads">
+      <div class="dim-label">对比维度</div>
+      <div class="id-card mode-a">
+        <div class="id-top">
+          <span class="id-name">转专业课程认定</span>
+          <span class="id-code">transfer</span>
+        </div>
+        <div class="id-sub">跨专业 / 跨级变更适用方案</div>
+      </div>
+      <div class="id-card mode-b">
+        <div class="id-top">
+          <span class="id-name">普通学分预警</span>
+          <span class="id-code">progress</span>
+        </div>
+        <div class="id-sub">常规进度 / 毕业与延毕 / 未修专选</div>
+      </div>
+    </div>
+
+    <div class="matrix-card">
+      <div class="m-row">
+        <div class="m-cell m-dim">方案基准</div>
+        <div class="m-cell m-col-a">同时锁定<strong>原方案 + 目标方案 ID</strong>，支持同级跨专业及跨级变更。</div>
+        <div class="m-cell">取学生<strong>实际年级与专业</strong>确定唯一方案，<span class="hi-b">不能按学号前缀推定</span>。</div>
+      </div>
+      <div class="m-row">
+        <div class="m-cell m-dim">课程转换</div>
+        <div class="m-cell m-col-a">代码与类别转换分开；仅代码不同且名称、性质、学分、学时<span class="hi-a">全一致</span>直接转换。</div>
+        <div class="m-cell">任务未要求转专业时<strong>不运行任何转换规则</strong>，必修按名称学分逐门核对。</div>
+      </div>
+      <div class="m-row">
+        <div class="m-cell m-dim">目标未列课</div>
+        <div class="m-cell m-col-a">按已确认转专业规则建议计入公选；可能对应但未核实的先列<span class="hi-a">待核</span>。</div>
+        <div class="m-cell"><span class="hi-b">严禁套用“目标未列→公选”</span>；名称或学分不符标待认定，不直接写必重修。</div>
+      </div>
+      <div class="m-row">
+        <div class="m-cell m-dim">缺口与选课</div>
+        <div class="m-cell m-col-a">附件 2 等拟执行策略仅在明确启用时测算，不自动改写既有报告。</div>
+        <div class="m-cell">仅截至指定学期应修项计缺口；<strong>本学期已选未出分</strong>按口径计入可获学分。</div>
+      </div>
+      <div class="m-row">
+        <div class="m-cell m-dim">特殊与盘点</div>
+        <div class="m-cell m-col-a">实验课更名仅用已核验映射，双修与合并认定按专项口径防重复计分。</div>
+        <div class="m-cell">未修专选须列全集（已通过 / 未通过 / 未修与在修），不挑几门凑学分。</div>
+      </div>
+    </div>
+
+    <div class="bottom-box">
+      <div class="bottom-title">两条主线共同守住的三条底线</div>
+      <p class="bottom-text">1. <strong>成绩留痕：</strong>保留原始成绩、学分与每次修读记录，未通过计 0，不把缓考或缺失猜成已获分；页脚总学分不一致先查原因。<br />
+      2. <strong>外语口径：</strong>大学外语只核算公必外语学分池，专业英语及专选/公选英语不计入；已通过同课去重。<br />
+      3. <strong>报告净化：</strong>导出学生报告不出现内部证据链或版本号；课程库仅作辅助核对，不替代行政认定。</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <div class="footer-advice"><span class="label">操作口诀：</span>先辨任务选对模式，再查 2020–2026 级对应方案原文</div>
+      <div class="footer-source">来源依据：chemistry-transfer-audit 2026.10.02 冻结工作流通用规则</div>
+    </div>
+    <div class="footer-badge">教务审核 · 口径速览</div>
+  </footer>
+</div>
+</body>
+</html>
