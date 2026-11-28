@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.env
+.env.*
+.system_generated/
+.user_uploaded/
+*.metadata.json
