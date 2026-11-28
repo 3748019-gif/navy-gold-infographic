@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>6 套高质感信息图配色色卡实景总览</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px;
+    height: 960px;
+    overflow: hidden;
+    background: #E8ECEF;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: #1A222D;
+  }
+
+  .board {
+    width: 1200px;
+    height: 960px;
+    padding: 26px 32px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .board-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1.5px solid #CFD7DF;
+    padding-bottom: 12px;
+  }
+
+  .board-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0F1F39;
+    letter-spacing: 0.4px;
+  }
+
+  .board-sub {
+    font-size: 13.5px;
+    color: #556272;
+  }
+
+  .grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .theme-card {
+    background: #FFFFFF;
+    border-radius: 14px;
+    border: 1px solid #D9E0E7;
+    box-shadow: 0 6px 16px rgba(15, 31, 57, 0.06);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Mini poster preview inside each theme tile */
+  .mini-poster {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--canvas);
+  }
+
+  .mp-header {
+    background: var(--header-bg);
+    border-bottom: 3px solid var(--accent-line);
+    padding: 14px 16px 12px;
+  }
+
+  .mp-tag {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 7px;
+    border: 1px solid var(--tag-border);
+    border-radius: 4px;
+    color: var(--tag-ink);
+    margin-bottom: 6px;
+  }
+
+  .mp-title {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.28;
+    color: var(--header-ink);
+    margin-bottom: 7px;
+  }
+
+  .mp-title span { color: var(--header-accent); }
+
+  .mp-pill {
+    display: inline-block;
+    background: var(--pill-bg);
+    color: var(--pill-ink);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  .mp-body {
+    flex: 1;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .mp-sec-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-heading);
+  }
+
+  .mp-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+    padding: 9px 11px;
+  }
+
+  .mp-row3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+
+  .mp-mini-pillar {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+    padding: 8px 7px;
+    text-align: center;
+  }
+
+  .mp-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--badge-bg);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .mp-pt {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-bold);
+    margin-bottom: 3px;
+  }
+
+  .mp-pb {
+    font-size: 9.5px;
+    line-height: 1.35;
+    color: var(--ink-body);
+  }
+
+  .mp-split {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .mp-div { background: var(--divider); height: 24px; }
+
+  .mp-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .mp-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .mp-footer {
+    background: var(--footer-bg);
+    border-top: 2.5px solid var(--accent-line);
+    padding: 7px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: var(--header-ink);
+  }
+
+  .mp-footer .lbl { color: var(--header-accent); font-weight: 700; }
+  .mp-footer .src { color: var(--footer-muted); font-size: 9px; }
+
+  /* Metadata strip below preview */
+  .meta-strip {
+    padding: 10px 14px 11px;
+    background: #FFFFFF;
+    border-top: 1px solid #EAEEF2;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .meta-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .meta-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #141E2B;
+  }
+
+  .meta-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    background: #F1F4F8;
+    color: #36475C;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  .meta-use {
+    font-size: 11px;
+    color: #5C6773;
+  }
+
+  .swatches {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .sw {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9.8px;
+    color: #4A5568;
+  }
+
+  .sw i {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+  }
+
+  /* ===== 6 Theme Token Sets ===== */
+  .t-navy-gold {
+    --header-bg: #0F1F39; --footer-bg: #10203A; --accent-line: #C5A66B; --header-accent: #CAA96C;
+    --pill-bg: #C8A463; --pill-ink: #1F1F1A; --tag-border: #B6A279; --tag-ink: #CAA96C;
+    --header-ink: #EAECE6; --footer-muted: #8FA0B2; --canvas: #EEF2F5; --card-bg: #FDFDFF;
+    --card-border: #E9EDEE; --card-shadow: 0 3px 8px rgba(15, 31, 57, 0.08);
+    --ink-heading: #17202C; --ink-bold: #1D1D1F; --ink-body: #454648; --divider: #D8DAD9;
+    --badge-bg: #C36A23; --status-a: #367A5D; --status-b: #CAA361;
+  }
+  .t-emerald-brass {
+    --header-bg: #12312B; --footer-bg: #15352E; --accent-line: #B9975B; --header-accent: #D4B475;
+    --pill-bg: #C4A265; --pill-ink: #162420; --tag-border: #A98F60; --tag-ink: #D4B475;
+    --header-ink: #F1F2EC; --footer-muted: #93ABA3; --canvas: #F1F4F0; --card-bg: #FCFDFB;
+    --card-border: #E3E8E2; --card-shadow: 0 3px 8px rgba(18, 49, 43, 0.08);
+    --ink-heading: #152823; --ink-bold: #1C2623; --ink-body: #46524E; --divider: #D3DBD6;
+    --badge-bg: #B86B35; --status-a: #2A6F5B; --status-b: #B98D46;
+  }
+  .t-ft-editorial {
+    --header-bg: #262A33; --footer-bg: #262A33; --accent-line: #990F3D; --header-accent: #F0C9A0;
+    --pill-bg: #F2DFCE; --pill-ink: #262A33; --tag-border: #C9A489; --tag-ink: #F0C9A0;
+    --header-ink: #FFF7EE; --footer-muted: #A9A6A2; --canvas: #FFF1E0; --card-bg: #FFFAF3;
+    --card-border: #EAD7C3; --card-shadow: 0 3px 8px rgba(74, 48, 28, 0.07);
+    --ink-heading: #1D1C1A; --ink-bold: #262220; --ink-body: #524B45; --divider: #DECAB6;
+    --badge-bg: #990F3D; --status-a: #0D7680; --status-b: #B06B2E;
+  }
+  .t-economist-swiss {
+    --header-bg: #18181B; --footer-bg: #18181B; --accent-line: #C81E1E; --header-accent: #F2746B;
+    --pill-bg: #C81E1E; --pill-ink: #FAFAFA; --tag-border: #8E8E93; --tag-ink: #E5E5E7;
+    --header-ink: #F8F8F6; --footer-muted: #9E9EA4; --canvas: #F5F4F0; --card-bg: #FFFFFF;
+    --card-border: #E2DFD7; --card-shadow: 0 3px 8px rgba(24, 24, 27, 0.06);
+    --ink-heading: #141414; --ink-bold: #1C1C1E; --ink-body: #525256; --divider: #D8D5CC;
+    --badge-bg: #C81E1E; --status-a: #2C5E8A; --status-b: #C81E1E;
+  }
+  .t-crimson-parchment {
+    --header-bg: #6F1A26; --footer-bg: #5E1520; --accent-line: #C8A878; --header-accent: #E6CAA0;
+    --pill-bg: #D2B484; --pill-ink: #381016; --tag-border: #C8A878; --tag-ink: #E6CAA0;
+    --header-ink: #FBF7F0; --footer-muted: #D4B8BC; --canvas: #F7F4EE; --card-bg: #FFFDF9;
+    --card-border: #E8E1D5; --card-shadow: 0 3px 8px rgba(111, 26, 38, 0.07);
+    --ink-heading: #241C1E; --ink-bold: #2B2224; --ink-body: #544B4D; --divider: #DDD5C7;
+    --badge-bg: #8F2433; --status-a: #2A5C82; --status-b: #B58540;
+  }
+  .t-glacier-cobalt {
+    --header-bg: #0E2A47; --footer-bg: #0E2A47; --accent-line: #2574C8; --header-accent: #7CC0FF;
+    --pill-bg: #E2EFFC; --pill-ink: #0E2A47; --tag-border: #6AA8E8; --tag-ink: #A3D1FF;
+    --header-ink: #F4F8FC; --footer-muted: #95B0CC; --canvas: #F3F6FA; --card-bg: #FFFFFF;
+    --card-border: #DFE7F0; --card-shadow: 0 3px 8px rgba(14, 42, 71, 0.07);
+    --ink-heading: #0E2A47; --ink-bold: #1A2B3C; --ink-body: #475569; --divider: #D5DFEA;
+    --badge-bg: #005EB8; --status-a: #0F766E; --status-b: #005EB8;
+  }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="board-head">
+    <div class="board-title">高质感一眼图配色库（6 套内置主题实景色卡）</div>
+    <div class="board-sub">navy-gold-infographic Skill · 遵循 60% 纸感底 + 30% 深墨结构 + 10% 克制强调色</div>
+  </div>
+
+  <div class="grid">
+    <!-- 01 navy-gold -->
+    <div class="theme-card t-navy-gold">
+      <div class="mini-poster">
+        <div class="mp-header">
+          <div class="mp-tag">合规速递 · 原版基准</div>
+          <div class="mp-title"><span>深海藏青</span>压阵，配哑光<span>香槟金</span></div>
+          <div class="mp-pill">私行研报 · 政策与风控解读</div>
+        </div>
+        <div class="mp-body">
+          <div class="mp-sec-title">核心要点拆解</div>
+          <div class="mp-row3">
+            <div class="mp-mini-pillar"><div class="mp-num">1</div><div class="mp-pt">硬门槛</div><div class="mp-pb">暖琥珀序号聚焦重点</div></div>
+            <div class="mp-mini-pillar"><div class="mp-num">2</div><div class="mp-pt">明层级</div><div class="mp-pb">冷雾灰衬浮雕纯白卡</div></div>
+            <div class="mp-mini-pillar"><div class="mp-num">3</div><div class="mp-pt">零杂色</div><div class="mp-pb">双色线稿极简克制</div></div>
+          </div>
+          <div class="mp-card mp-split">
+            <div class="mp-status"><span class="mp-dot" style="background:var(--status-a)"></span><span style="color:var(--status-a)">存量稳态</span></div>
+            <div class="mp-div"></div>
+            <div class="mp-status"><span class="mp-dot" style="background:var(--status-b)"></span><span style="color:var(--status-b)">新增行动</span></div>
+          </div>
+        </div>
+        <div class="mp-footer"><span><span class="lbl">核心建议：</span>理性权威，百搭不出错</span><span class="src">权威解读</span></div>
+      </div>
+      <div class="meta-strip">
+        <div class="meta-top"><span class="meta-name">01 深海藏青 × 香槟金</span><span class="meta-code">navy-gold</span></div>
+        <div class="meta-use">适用：政策法规、合规风控、制度通告、金融财经</div>
+        <div class="swatches">
+          <span class="sw"><i style="background:#0F1F39"></i>#0F1F39</span>
+          <span class="sw"><i style="background:#C5A66B"></i>#C5A66B</span>
+          <span class="sw"><i style="background:#EEF2F5"></i>#EEF2F5</span>
+          <span class="sw"><i style="background:#C36A23"></i>#C36A23</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 emerald-brass -->
+    <div class="theme-card t-emerald-brass">
+      <div class="mini-poster">
+        <div class="mp-header">
+          <div class="mp-tag">典藏白皮书 · 学院与机构</div>
+          <div class="mp-title"><span>墨绿松林</span>沉静，配<span>古铜哑金</span></div>
+          <div class="mp-pill">BCG 深绿传承 · 高校 / 医疗 / ESG</div>
+        </div>
+        <div class="mp-body">
+          <div class="mp-sec-title">核心要点拆解</div>
+          <div class="mp-row3">
+            <div class="mp-mini-pillar"><div class="mp-num">1</div><div class="mp-pt">温润感</div><div class="mp-pb">淡玉灰纸柔和耐看</div></div>
+            <div class="mp-mini-pillar"><div class="mp-num">2</div><div class="mp-pt">人文气</div><div class="mp-pb">比深蓝更具典雅底蕴</div></div>
+            <div class="mp-mini-pillar"><div class="mp-num">3</div><div class="mp-pt">稳节奏</div><div class="mp-pb">焦糖铜编号自然衔接</div></div>
+          </div>
+          <div class="mp-card mp-split">
+            <div class="mp-status"><span class="mp-dot" style="background:var(--status-a)"></span><span style="color:var(--status-a)">常规路径</span></div>
+            <div class="mp-div"></div>
+            <div class="mp-status"><span class="mp-dot" style="background:var(--status-b)"></span><span style="color:var(--status-b)">专项升级</span></div>
+          </div>
+        </div>
+        <div class="mp-footer"><span><span class="lbl">核心建议：</span>长期规划与专业机构首选</span><span class="src">年度白皮书</span></div>
+      </div>
+      <div class="meta-strip">
+        <div class="meta-top"><span class="meta-name">02 墨绿松林 × 古铜金</span><span class="meta-code">emerald-brass</span></div>
+        <div class="meta-use">适用：高校学科、医院管理、化学生医科研、ESG</div>
+        <div class="swatches">
+          <span class="sw"><i style="background:#12312B"></i>#12312B</span>
+          <span class="sw"><i style="background:#B9975B"></i>#B9975B</span>
+          <span class="sw"><i style="background:#F1F4F0"></i>#F1F4F0</span>
+          <span class="sw"><i style="background:#B86B35"></i>#B86B35</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 ft-editorial -->
+    <div class="theme-card t-ft-editorial">
+      <div class="mini-poster">
+        <div class="mp-header">
+          <div class="mp-tag">国际纸媒 · Financial Times</div>
+          <div class="mp-title"><span>鲑鱼暖纸</span>质感，配<span>酒红孔雀青</span></div>
+          <div class="mp-pill">深度复盘 · 财经洞察与长文精要</div>
+        </div>
+        <div class="mp-body">
+          <div class="mp-sec-title">核心要点拆解</div>
+          <div class="mp-row3">
+            <div class="mp-mini-pillar"><div class="mp-num">1</div><div class="mp-pt">纸张感</div><div class="mp-pb">FT 经典暖粉护眼高级</div></div>
+            <div class="mp-mini-pillar"><div class="mp-num">2</div><div class="mp-pt">强辨识</div><div class="mp-pb">勃艮第酒红锚定焦点</div></div>
+            <div class="mp-mini-pillar"><div class="mp-num">3</div><div class="mp-pt">搭衬线</div><div class="mp-pb">绝配报刊分栏与书摘</div></div>
+          </div>
+          <div class="mp-card mp-split">
+            <div class="mp-status"><span class="mp-dot" style="background:var(--status-a)"></span><span style="color:var(--status-a)">孔雀青利好</span></div>
+            <div class="mp-div"></div>
+            <div class="mp-status"><span class="mp-dot" style="background:var(--status-b)"></span><span style="color:var(--status-b)">复古铜提示</span></div>
+          </div>
+        </div>
+        <div class="mp-footer"><span><span class="lbl">编者注：</span>极具人文深度的纸媒气质</span><span class="src">深度专题</span></div>
+      </div>
+      <div class="meta-strip">
+        <div class="meta-top"><span class="meta-name">03 FT 鲑鱼纸 × 孔雀青酒红</span><span class="meta-code">ft-editorial</span></div>
+        <div class="meta-use">适用：行业复盘、商业财经洞察、长文书评、历史脉络</div>
+        <div class="swatches">
+          <span class="sw"><i style="background:#FFF1E0"></i>#FFF1E0</span>
+          <span class="sw"><i style="background:#262A33"></i>#262A33</span>
+          <span class="sw"><i style="background:#990F3D"></i>#990F3D</span>
+          <span class="sw"><i style="background:#0D7680"></i>#0D7680</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 economist-swiss -->
+    <div class="theme-card t-economist-swiss">
+      <div class="mini-poster">
+        <div class="mp-header">
+          <div class="mp-tag">瑞士网格 · The Economist</div>
+          <div class="mp-title"><span>宣纸黑白</span>秩序，一抹<span>报刊朱红</span></div>
+          <div class="mp-pill">犀利观点 · 核心数据与指标拆解</div>
+        </div>
+        <div class="mp-body">
+          <div class="mp-sec-title">核心要点拆解</div>
+          <div class="mp-row3">
+            <div class="mp-mini-pillar"><div class="mp-num">1</div><div class="mp-pt">极简度</div><div class="mp-pb">黑白灰压场毫不花哨</div></div>
+            <div class="mp-mini-pillar"><div class="mp-num">2</div><div class="mp-pt">聚焦点</div><div class="mp-pb">10% 朱红锁死主结论</div></div>
+            <div class="mp-mini-pillar"><div class="mp-num">3</div><div class="mp-pt">精密感</div><div class="mp-pb">细网格线自带说服力</div></div>
+          </div>
+          <div class="mp-card mp-split">
+            <div class="mp-status"><span class="mp-dot" style="background:var(--status-a)"></span><span style="color:var(--status-a)">钢蓝基准</span></div>
+            <div class="mp-div"></div>
+            <div class="mp-status"><span class="mp-dot" style="background:var(--status-b)"></span><span style="color:var(--status-b)">朱红关键</span></div>
+          </div>
+        </div>
+        <div class="mp-footer"><span><span class="lbl">核心结论：</span>刀锋般清晰的逻辑表达</span><span class="src">数据简报</span></div>
+      </div>
+      <div class="meta-strip">
+        <div class="meta-top"><span class="meta-name">04 宣纸白 × 极简朱红</span><span class="meta-code">economist-swiss</span></div>
+        <div class="meta-use">适用：硬核观点、关键数据卡、评测对比、方法论</div>
+        <div class="swatches">
+          <span class="sw"><i style="background:#F5F4F0"></i>#F5F4F0</span>
+          <span class="sw"><i style="background:#18181B"></i>#18181B</span>
+          <span class="sw"><i style="background:#C81E1E"></i>#C81E1E</span>
+          <span class="sw"><i style="background:#2C5E8A"></i>#2C5E8A</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 crimson-parchment -->
+    <div class="theme-card t-crimson-parchment">
+      <div class="mini-poster">
+        <div class="mp-header">
+          <div class="mp-tag">常春藤学术 · HBR × NEJM</div>
+          <div class="mp-title"><span>哈佛绛红</span>典雅，配<span>象牙羊皮纸</span></div>
+          <div class="mp-pill">教学改革 · 论文精要与制度规范</div>
+        </div>
+        <div class="mp-body">
+          <div class="mp-sec-title">核心要点拆解</div>
+          <div class="mp-row3">
+            <div class="mp-mini-pillar"><div class="mp-num">1</div><div class="mp-pt">学术感</div><div class="mp-pb">低明度绛红庄重不俗</div></div>
+            <div class="mp-mini-pillar"><div class="mp-num">2</div><div class="mp-pt">暖纸底</div><div class="mp-pb">象牙米色温润书卷气</div></div>
+            <div class="mp-mini-pillar"><div class="mp-num">3</div><div class="mp-pt">红蓝配</div><div class="mp-pb">搭 NEJM 钢蓝高可读</div></div>
+          </div>
+          <div class="mp-card mp-split">
+            <div class="mp-status"><span class="mp-dot" style="background:var(--status-a)"></span><span style="color:var(--status-a)">学术钢蓝</span></div>
+            <div class="mp-div"></div>
+            <div class="mp-status"><span class="mp-dot" style="background:var(--status-b)"></span><span style="color:var(--status-b)">典藏古铜</span></div>
+          </div>
+        </div>
+        <div class="mp-footer"><span><span class="lbl">核心建议：</span>高校与医学管理极有格调</span><span class="src">学术速览</span></div>
+      </div>
+      <div class="meta-strip">
+        <div class="meta-top"><span class="meta-name">05 哈佛绛红 × 象牙羊皮纸</span><span class="meta-code">crimson-parchment</span></div>
+        <div class="meta-use">适用：培养方案、教改论文一图读懂、医院与制度综述</div>
+        <div class="swatches">
+          <span class="sw"><i style="background:#6F1A26"></i>#6F1A26</span>
+          <span class="sw"><i style="background:#C8A878"></i>#C8A878</span>
+          <span class="sw"><i style="background:#F7F4EE"></i>#F7F4EE</span>
+          <span class="sw"><i style="background:#2A5C82"></i>#2A5C82</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 06 glacier-cobalt -->
+    <div class="theme-card t-glacier-cobalt">
+      <div class="mini-poster">
+        <div class="mp-header">
+          <div class="mp-tag">现代咨询 · McKinsey × Nature</div>
+          <div class="mp-title"><span>冰川灰白</span>通透，配<span>麦肯锡钴蓝</span></div>
+          <div class="mp-pill">券商研报 · 科技架构与数据看板</div>
+        </div>
+        <div class="mp-body">
+          <div class="mp-sec-title">核心要点拆解</div>
+          <div class="mp-row3">
+            <div class="mp-mini-pillar"><div class="mp-num">1</div><div class="mp-pt">高通透</div><div class="mp-pb">极浅冰灰清爽不压抑</div></div>
+            <div class="mp-mini-pillar"><div class="mp-num">2</div><div class="mp-pt">理性蓝</div><div class="mp-pb">咨询与数据强信任感</div></div>
+            <div class="mp-mini-pillar"><div class="mp-num">3</div><div class="mp-pt">适配广</div><div class="mp-pb">绝配 Bento 与数据图</div></div>
+          </div>
+          <div class="mp-card mp-split">
+            <div class="mp-status"><span class="mp-dot" style="background:var(--status-a)"></span><span style="color:var(--status-a)">科研青绿</span></div>
+            <div class="mp-div"></div>
+            <div class="mp-status"><span class="mp-dot" style="background:var(--status-b)"></span><span style="color:var(--status-b)">麦肯锡蓝</span></div>
+          </div>
+        </div>
+        <div class="mp-footer"><span><span class="lbl">核心建议：</span>数据汇报与技术盘点首选</span><span class="src">咨询研报</span></div>
+      </div>
+      <div class="meta-strip">
+        <div class="meta-top"><span class="meta-name">06 冰川灰白 × 麦肯锡钴蓝</span><span class="meta-code">glacier-cobalt</span></div>
+        <div class="meta-use">适用：数据分析、AI/软件架构、科研对比、招生看板</div>
+        <div class="swatches">
+          <span class="sw"><i style="background:#0E2A47"></i>#0E2A47</span>
+          <span class="sw"><i style="background:#005EB8"></i>#005EB8</span>
+          <span class="sw"><i style="background:#F3F6FA"></i>#F3F6FA</span>
+          <span class="sw"><i style="background:#0F766E"></i>#0F766E</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

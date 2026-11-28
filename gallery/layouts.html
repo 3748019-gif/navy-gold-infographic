@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>5 种高质感一眼图版式骨架实景总览</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1360px;
+    height: 600px;
+    overflow: hidden;
+    background: #E8ECEF;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: #1A222D;
+  }
+
+  .board {
+    width: 1360px;
+    height: 600px;
+    padding: 24px 28px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .board-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1.5px solid #CFD7DF;
+    padding-bottom: 10px;
+  }
+
+  .board-title { font-size: 22px; font-weight: 800; color: #0F1F39; }
+  .board-sub { font-size: 13px; color: #556272; }
+
+  .row5 {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+
+  .lay-item {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .canvas-frame {
+    flex: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #CFD7DF;
+    box-shadow: 0 8px 20px rgba(15, 31, 57, 0.08);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lay-meta {
+    background: #FFFFFF;
+    border: 1px solid #DCE2E8;
+    border-radius: 10px;
+    padding: 9px 11px;
+    height: 76px;
+    flex-shrink: 0;
+  }
+
+  .lay-name {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+    white-space: nowrap;
+  }
+
+  .lay-name strong { font-size: 13px; color: #122030; }
+  .lay-name code {
+    font-size: 10px;
+    background: #EFF3F7;
+    color: #394B5F;
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  .lay-desc { font-size: 10.8px; color: #596573; line-height: 1.4; }
+
+  /* ===== Layout 1: Policy 5-Band (navy-gold) ===== */
+  .l1 { background: #EEF2F5; }
+  .l1-h { background: #0F1F39; border-bottom: 3px solid #C5A66B; padding: 12px 14px 10px; }
+  .l1-tag { display: inline-block; font-size: 8.5px; color: #CAA96C; border: 1px solid #B6A279; padding: 1px 6px; border-radius: 3px; margin-bottom: 5px; }
+  .l1-t { font-size: 13.5px; font-weight: 800; color: #EAECE6; line-height: 1.25; margin-bottom: 6px; }
+  .l1-t span { color: #CAA96C; }
+  .l1-p { display: inline-block; font-size: 8.8px; font-weight: 700; background: #C8A463; color: #1F1F1A; padding: 2px 7px; border-radius: 3px; }
+  .l1-b { flex: 1; padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px; }
+  .l1-st { font-size: 10px; font-weight: 800; color: #17202C; margin-bottom: 4px; }
+  .l1-card { background: #FDFDFF; border-radius: 7px; padding: 7px 9px; box-shadow: 0 2px 6px rgba(15,31,57,0.07); font-size: 8.8px; line-height: 1.45; color: #454648; }
+  .l1-g3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; }
+  .l1-c3 { background: #FDFDFF; border-radius: 7px; padding: 7px 5px; text-align: center; box-shadow: 0 2px 6px rgba(15,31,57,0.07); }
+  .l1-dot { width: 14px; height: 14px; border-radius: 50%; background: #C36A23; color: #FFF; font-size: 8.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 3px; }
+  .l1-c3t { font-size: 9px; font-weight: 800; color: #1D1D1F; margin-bottom: 2px; }
+  .l1-c3p { font-size: 8px; color: #555; line-height: 1.3; }
+  .l1-sp { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 6px; font-size: 8.5px; font-weight: 700; }
+  .l1-f { background: #10203A; border-top: 2.5px solid #C5A66B; padding: 7px 12px; font-size: 8.5px; color: #EAECE6; display: flex; justify-content: space-between; }
+
+  /* ===== Layout 2: Bento Grid (glacier-cobalt) ===== */
+  .l2 { background: #F3F6FA; padding: 12px; gap: 8px; }
+  .l2-top { display: flex; justify-content: space-between; align-items: center; border-left: 3.5px solid #005EB8; padding-left: 8px; }
+  .l2-t { font-size: 13.5px; font-weight: 800; color: #0E2A47; line-height: 1.25; }
+  .l2-tag { font-size: 8.5px; color: #005EB8; background: #E2EFFC; padding: 2px 6px; border-radius: 99px; font-weight: 700; }
+  .l2-grid { flex: 1; display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: 1.25fr 1fr 0.72fr; gap: 7px; }
+  .l2-hero { grid-column: span 7; background: #0E2A47; border-radius: 9px; padding: 10px 11px; color: #F4F8FC; display: flex; flex-direction: column; justify-content: space-between; }
+  .l2-kpi { font-size: 26px; font-weight: 800; color: #7CC0FF; line-height: 1; }
+  .l2-side { grid-column: span 5; display: flex; flex-direction: column; gap: 7px; }
+  .l2-mini { flex: 1; background: #FFFFFF; border: 1px solid #DFE7F0; border-radius: 9px; padding: 7px 9px; display: flex; flex-direction: column; justify-content: center; }
+  .l2-mk { font-size: 15px; font-weight: 800; color: #005EB8; line-height: 1.1; }
+  .l2-ml { font-size: 8.2px; color: #526377; margin-top: 2px; }
+  .l2-c4 { grid-column: span 4; background: #FFFFFF; border: 1px solid #DFE7F0; border-radius: 9px; padding: 8px 7px; display: flex; flex-direction: column; justify-content: space-between; }
+  .l2-c4h { font-size: 9.5px; font-weight: 800; color: #0E2A47; }
+  .l2-c4b { font-size: 8px; color: #526377; line-height: 1.35; }
+  .l2-bar { grid-column: span 12; background: #FFFFFF; border: 1px solid #DFE7F0; border-radius: 9px; padding: 8px 10px; display: flex; flex-direction: column; justify-content: center; gap: 5px; }
+  .l2-prog { height: 6px; border-radius: 99px; background: #E4ECF4; overflow: hidden; display: flex; }
+  .l2-ft { font-size: 8px; color: #708295; display: flex; justify-content: space-between; border-top: 1px solid #D9E2EC; padding-top: 5px; }
+
+  /* ===== Layout 3: Editorial Swiss (ft-editorial) ===== */
+  .l3 { background: #FFF1E0; }
+  .l3-bar { height: 5px; background: #990F3D; }
+  .l3-in { flex: 1; padding: 10px 14px; display: flex; flex-direction: column; justify-content: space-between; }
+  .l3-meta { display: flex; justify-content: space-between; font-size: 8px; color: #6B615A; border-bottom: 1px solid #D9C5B2; padding-bottom: 5px; letter-spacing: 0.6px; }
+  .l3-title { font-family: "Songti SC", "STSong", Georgia, serif; font-size: 16.5px; font-weight: 800; color: #1D1C1A; line-height: 1.28; margin-top: 4px; }
+  .l3-lead { border-left: 3px solid #990F3D; padding-left: 8px; font-size: 8.8px; color: #4A433D; line-height: 1.45; }
+  .l3-stats { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid #CBB6A1; border-bottom: 1px solid #CBB6A1; padding: 7px 0; text-align: center; }
+  .l3-sn { font-family: "Songti SC", Georgia, serif; font-size: 16px; font-weight: 800; color: #0D7680; line-height: 1.1; }
+  .l3-sl { font-size: 8px; color: #5E554E; margin-top: 2px; }
+  .l3-rows { display: flex; flex-direction: column; }
+  .l3-row { display: grid; grid-template-columns: 28px 1fr; gap: 8px; border-top: 1px solid #DECAB6; padding: 7px 0; align-items: start; }
+  .l3-num { font-size: 15px; font-weight: 800; color: #990F3D; line-height: 1.05; }
+  .l3-rt { font-size: 9.8px; font-weight: 800; color: #1D1C1A; margin-bottom: 2px; }
+  .l3-rb { font-size: 8.3px; color: #524B45; line-height: 1.38; }
+  .l3-ft { border-top: 1.5px solid #262A33; padding-top: 5px; font-size: 8px; color: #5E554E; display: flex; justify-content: space-between; }
+
+  /* ===== Layout 4: Vertical Timeline (emerald-brass) ===== */
+  .l4 { background: #F1F4F0; }
+  .l4-h { background: #12312B; border-bottom: 3px solid #B9975B; padding: 11px 14px 10px; }
+  .l4-t { font-size: 13.5px; font-weight: 800; color: #F1F2EC; line-height: 1.25; }
+  .l4-t span { color: #D4B475; }
+  .l4-sub { font-size: 8.5px; color: #B4C7C0; margin-top: 4px; }
+  .l4-body { flex: 1; padding: 12px 13px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+  .l4-body::before { content: ""; position: absolute; left: 23px; top: 22px; bottom: 22px; width: 2px; background: #C8D4CE; }
+  .l4-step { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: center; position: relative; z-index: 1; }
+  .l4-node { width: 22px; height: 22px; border-radius: 50%; background: #12312B; color: #D4B475; border: 2px solid #F1F4F0; font-size: 9.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .l4-node.hot { background: #C45B2C; color: #FFF; }
+  .l4-card { background: #FCFDFB; border: 1px solid #E1E7E2; border-radius: 8px; padding: 7px 9px; box-shadow: 0 2px 6px rgba(18,49,43,0.06); }
+  .l4-ch { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+  .l4-ct { font-size: 9.8px; font-weight: 800; color: #152823; }
+  .l4-chip { font-size: 7.8px; background: #E6EFEA; color: #2A6F5B; padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+  .l4-chip.warn { background: #F9E9E1; color: #B85225; }
+  .l4-cb { font-size: 8.2px; color: #4A5752; line-height: 1.35; }
+  .l4-f { background: #15352E; border-top: 2.5px solid #B9975B; padding: 7px 12px; font-size: 8.4px; color: #F1F2EC; }
+
+  /* ===== Layout 5: Comparison Matrix (crimson-parchment) ===== */
+  .l5 { background: #F7F4EE; }
+  .l5-h { background: #6F1A26; border-bottom: 3px solid #C8A878; padding: 11px 14px 10px; }
+  .l5-t { font-size: 13.5px; font-weight: 800; color: #FBF7F0; line-height: 1.25; }
+  .l5-t span { color: #E6CAA0; }
+  .l5-b { flex: 1; padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+  .l5-heads { display: grid; grid-template-columns: 44px 1fr 1fr; gap: 6px; align-items: end; }
+  .l5-hd { background: #FFFDF9; border: 1px solid #E6DEC8; border-radius: 7px; padding: 6px 7px; text-align: center; }
+  .l5-hd.a { border-top: 3px solid #2A5C82; }
+  .l5-hd.b { border-top: 3px solid #8F2433; background: #FDF7F0; }
+  .l5-hdt { font-size: 9.8px; font-weight: 800; color: #241C1E; }
+  .l5-hds { font-size: 7.8px; color: #756A6C; }
+  .l5-tbl { background: #FFFDF9; border: 1px solid #E5DDD0; border-radius: 9px; overflow: hidden; box-shadow: 0 3px 8px rgba(111,26,38,0.06); }
+  .l5-r { display: grid; grid-template-columns: 48px 1fr 1fr; border-top: 1px solid #E7DFD3; font-size: 8.3px; }
+  .l5-r:first-child { border-top: none; }
+  .l5-r:nth-child(even) { background: rgba(111,26,38,0.025); }
+  .l5-c { padding: 7px 6px; line-height: 1.35; color: #4A4244; }
+  .l5-d { font-weight: 800; color: #241C1E; border-right: 1px solid #E7DFD3; background: rgba(200,168,120,0.1); }
+  .l5-verdict { background: #FFFDF9; border-left: 3px solid #8F2433; border-radius: 6px; padding: 7px 9px; font-size: 8.4px; color: #3D3335; line-height: 1.4; }
+  .l5-f { background: #5E1520; border-top: 2.5px solid #C8A878; padding: 7px 12px; font-size: 8.2px; color: #FBF7F0; }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="board-head">
+    <div class="board-title">5 种高质感信息图版式骨架（可与 6 套配色自由混搭）</div>
+    <div class="board-sub">按信息结构选版式，再套配色主题 · 均为 3:4 竖版黄金比例</div>
+  </div>
+
+  <div class="row5">
+    <!-- 01 policy-5band -->
+    <div class="lay-item">
+      <div class="canvas-frame l1">
+        <div class="l1-h">
+          <div class="l1-tag">政策速递</div>
+          <div class="l1-t"><span>新规落地</span>，关键办理<br/>先查<span>前置凭证</span></div>
+          <div class="l1-p">核心解析 · 避坑指南</div>
+        </div>
+        <div class="l1-b">
+          <div>
+            <div class="l1-st">为什么变化？</div>
+            <div class="l1-card">• <strong>核心变化：</strong>全面纳入前置备案<br/>• <strong>直接影响：</strong>未备案不予受理</div>
+          </div>
+          <div>
+            <div class="l1-st">三大核心影响</div>
+            <div class="l1-g3">
+              <div class="l1-c3"><div class="l1-dot">1</div><div class="l1-c3t">硬门槛</div><div class="l1-c3p">强制审核凭证</div></div>
+              <div class="l1-c3"><div class="l1-dot">2</div><div class="l1-c3t">连带卡</div><div class="l1-c3p">后续链路受阻</div></div>
+              <div class="l1-c3"><div class="l1-dot">3</div><div class="l1-c3t">防倒置</div><div class="l1-c3p">先备案后办理</div></div>
+            </div>
+          </div>
+          <div class="l1-card l1-sp">
+            <div style="color:#367A5D">● 存量免补</div>
+            <div style="background:#D8DAD9"></div>
+            <div style="color:#CAA361">● 新增必办</div>
+          </div>
+        </div>
+        <div class="l1-f"><span><b style="color:#CAA96C">建议：</b>提前梳理架构</span><span style="color:#CAA96C">权威解读</span></div>
+      </div>
+      <div class="lay-meta">
+        <div class="lay-name"><strong>01 五段式金边研报</strong><code>policy-5band</code></div>
+        <div class="lay-desc">示例搭 <b>navy-gold</b>。最适合政策通知、规则解读、避坑速览。</div>
+      </div>
+    </div>
+
+    <!-- 02 bento-grid -->
+    <div class="lay-item">
+      <div class="canvas-frame l2">
+        <div class="l2-top">
+          <div class="l2-t">2026 核心成果全景</div>
+          <span class="l2-tag">年度看板</span>
+        </div>
+        <div class="l2-grid">
+          <div class="l2-hero">
+            <div style="font-size:8.5px;color:#9BC4EC">核心指标突破</div>
+            <div class="l2-kpi">94.6%</div>
+            <div style="font-size:8.3px;color:#D8E8F8;line-height:1.35">关键环节达成率同比提升 12.4 个百分点</div>
+          </div>
+          <div class="l2-side">
+            <div class="l2-mini"><div class="l2-mk">22 套</div><div class="l2-ml">培养方案覆盖</div></div>
+            <div class="l2-mini"><div class="l2-mk" style="color:#0F766E">1,740</div><div class="l2-ml">课程记录入库</div></div>
+          </div>
+          <div class="l2-c4"><div class="l2-c4h">模块一</div><div class="l2-c4b">结构化提炼核心能力与抓手</div></div>
+          <div class="l2-c4"><div class="l2-c4h">模块二</div><div class="l2-c4b">面积大小直观体现主次权重</div></div>
+          <div class="l2-c4"><div class="l2-c4h">模块三</div><div class="l2-c4b">圆角严密对齐零杂乱感</div></div>
+          <div class="l2-bar">
+            <div style="display:flex;justify-content:space-between;font-size:8.5px;font-weight:700;color:#0E2A47"><span>阶段推进进度</span><span style="color:#005EB8">82%</span></div>
+            <div class="l2-prog"><div style="width:62%;background:#005EB8"></div><div style="width:20%;background:#0F766E"></div></div>
+          </div>
+        </div>
+        <div class="l2-ft"><span>数据来源：年度工作台账</span><span>2026.11</span></div>
+      </div>
+      <div class="lay-meta">
+        <div class="lay-name"><strong>02 便当盒模块化网格</strong><code>bento-grid</code></div>
+        <div class="lay-desc">示例搭 <b>glacier-cobalt</b>。最适合成果盘点、数据指标、产品全景。</div>
+      </div>
+    </div>
+
+    <!-- 03 editorial-swiss -->
+    <div class="lay-item">
+      <div class="canvas-frame l3">
+        <div class="l3-bar"></div>
+        <div class="l3-in">
+          <div class="l3-meta"><span>DEPTH BRIEFING · 深度洞察</span><span>NO. 42</span></div>
+          <div class="l3-title">为什么结构化思维<br/>决定了复盘质量？</div>
+          <div class="l3-lead">去阴影、靠细线与衬线大字建立杂志级阅读秩序，适合长文精要提炼。</div>
+          <div class="l3-stats">
+            <div><div class="l3-sn">3×</div><div class="l3-sl">扫读效率</div></div>
+            <div style="border-left:1px solid #DECAB6;border-right:1px solid #DECAB6"><div class="l3-sn" style="color:#990F3D">10%</div><div class="l3-sl">强调色上限</div></div>
+            <div><div class="l3-sn">60s</div><div class="l3-sl">核心吸收</div></div>
+          </div>
+          <div class="l3-rows">
+            <div class="l3-row">
+              <div class="l3-num">01</div>
+              <div><div class="l3-rt">先给判断，再铺证据</div><div class="l3-rb">用超大序号建立视觉锚点，一眼定位三大核心论点。</div></div>
+            </div>
+            <div class="l3-row">
+              <div class="l3-num">02</div>
+              <div><div class="l3-rt">纸感底色与细线降噪</div><div class="l3-rb">省去卡片重阴影，文字信息密度高却丝毫不显拥挤。</div></div>
+            </div>
+            <div class="l3-row">
+              <div class="l3-num">03</div>
+              <div><div class="l3-rt">留足边距与行距呼吸</div><div class="l3-rb">用留白表达从容感，像翻阅精装财经期刊的专栏页。</div></div>
+            </div>
+          </div>
+          <div class="l3-ft"><span>编者按：观点提炼范式</span><span>FT 报刊风</span></div>
+        </div>
+      </div>
+      <div class="lay-meta">
+        <div class="lay-name"><strong>03 报刊 × 瑞士网格</strong><code>editorial-swiss</code></div>
+        <div class="lay-desc">示例搭 <b>ft-editorial</b>。最适合深度复盘、论文精要、书评与观点。</div>
+      </div>
+    </div>
+
+    <!-- 04 vertical-timeline -->
+    <div class="lay-item">
+      <div class="canvas-frame l4">
+        <div class="l4-h">
+          <div class="l4-t">标准办理<span>四步路线图</span></div>
+          <div class="l4-sub">严格按序推进 · 切勿颠倒前置节点</div>
+        </div>
+        <div class="l4-body">
+          <div class="l4-step">
+            <div class="l4-node">1</div>
+            <div class="l4-card">
+              <div class="l4-ch"><span class="l4-ct">核查资格与材料</span><span class="l4-chip">第 1–2 天</span></div>
+              <div class="l4-cb">对照清单确认主体边界与证明原件。</div>
+            </div>
+          </div>
+          <div class="l4-step">
+            <div class="l4-node hot">2</div>
+            <div class="l4-card">
+              <div class="l4-ch"><span class="l4-ct">线上提交前置备案</span><span class="l4-chip warn">必办卡点</span></div>
+              <div class="l4-cb">需早于正式设立日期，约 7 个工作日。</div>
+            </div>
+          </div>
+          <div class="l4-step">
+            <div class="l4-node">3</div>
+            <div class="l4-card">
+              <div class="l4-ch"><span class="l4-ct">凭通知书推进主体</span><span class="l4-chip">第 10–14 天</span></div>
+              <div class="l4-cb">领取备案凭证后再办理登记与开户。</div>
+            </div>
+          </div>
+          <div class="l4-step">
+            <div class="l4-node">4</div>
+            <div class="l4-card">
+              <div class="l4-ch"><span class="l4-ct">归档与周期复核</span><span class="l4-chip">常规维护</span></div>
+              <div class="l4-cb">按期完成年审审计与变更报备。</div>
+            </div>
+          </div>
+        </div>
+        <div class="l4-f"><b style="color:#D4B475">红线提醒：</b>第 2 步未完成切勿抢跑第 3 步</div>
+      </div>
+      <div class="lay-meta">
+        <div class="lay-name"><strong>04 纵向流程轴</strong><code>vertical-timeline</code></div>
+        <div class="lay-desc">示例搭 <b>emerald-brass</b>。最适合审批流程、操作指南、里程碑。</div>
+      </div>
+    </div>
+
+    <!-- 05 comparison-matrix -->
+    <div class="lay-item">
+      <div class="canvas-frame l5">
+        <div class="l5-h">
+          <div class="l5-t">方案 A vs B：<span>一图选型</span></div>
+        </div>
+        <div class="l5-b">
+          <div class="l5-heads">
+            <div style="font-size:8.5px;color:#7C6E70;font-weight:700;padding-bottom:6px">维度</div>
+            <div class="l5-hd a"><div class="l5-hdt">方案 A</div><div class="l5-hds">稳健常规型</div></div>
+            <div class="l5-hd b"><div class="l5-hdt" style="color:#8F2433">方案 B ★</div><div class="l5-hds">高效进阶型</div></div>
+          </div>
+          <div class="l5-tbl">
+            <div class="l5-r"><div class="l5-c l5-d">门槛</div><div class="l5-c">常规材料即可</div><div class="l5-c">需前置资质</div></div>
+            <div class="l5-r"><div class="l5-c l5-d">周期</div><div class="l5-c">15–20 工作日</div><div class="l5-c"><b style="color:#8F2433">7 工作日内</b></div></div>
+            <div class="l5-r"><div class="l5-c l5-d">成本</div><div class="l5-c">低 · 维护简</div><div class="l5-c">中 · 一次投入</div></div>
+            <div class="l5-r"><div class="l5-c l5-d">扩展</div><div class="l5-c">标准场景适用</div><div class="l5-c"><b style="color:#2A5C82">支持多维升级</b></div></div>
+            <div class="l5-r"><div class="l5-c l5-d">适合</div><div class="l5-c">存量平稳运营</div><div class="l5-c">增量快速落地</div></div>
+          </div>
+          <div class="l5-verdict"><b style="color:#8F2433">选型结论：</b>存量无变动选 A；需提速扩展选 B。</div>
+        </div>
+        <div class="l5-f"><b style="color:#E6CAA0">对照依据：</b>同口径五维实测评估</div>
+      </div>
+      <div class="lay-meta">
+        <div class="lay-name"><strong>05 多维对比矩阵</strong><code>comparison-matrix</code></div>
+        <div class="lay-desc">示例搭 <b>crimson-parchment</b>。最适合方案选型、新旧制度、跨校对比。</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
